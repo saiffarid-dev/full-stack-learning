@@ -1,0 +1,358 @@
+C PROGRAMMING – NOTES 03
+Instructions, Expressions & Operators
+=====================================
+
+1. C INSTRUCTIONS
+An instruction is a statement that tells the computer to perform an operation.
+Common categories:
+- Type declaration instruction
+- Arithmetic instruction
+- Control instruction
+
+Example:
+int age = 20;       // declaration and initialization
+sum = a + b;        // arithmetic instruction
+if (age >= 18) {    // control instruction
+    printf("Adult");
+}
+
+Most simple C statements end with a semicolon (;). Blocks use { }.
+
+2. TYPE DECLARATION INSTRUCTION
+A type declaration declares a variable and specifies its data type.
+Examples:
+int age;
+float price;
+char grade;
+int a, b, sum;
+int marks = 90;
+
+Declare a variable before using it.
+Declaration: int marks;
+Assignment:  marks = 90;
+
+3. ARITHMETIC OPERATORS
++ addition       a + b
+- subtraction    a - b
+* multiplication a * b
+/ division       a / b
+% remainder      a % b
+
+Example:
+int a = 10, b = 3;
+printf("%d\n", a + b); // 13
+printf("%d\n", a - b); // 7
+printf("%d\n", a * b); // 30
+printf("%d\n", a / b); // 3
+printf("%d\n", a % b); // 1
+
+Important:
+- Integer / integer performs integer division: 5 / 2 gives 2.
+- Use a float/double operand for decimal division.
+- % is used with integer operands.
+- Never divide or take remainder by zero.
+
+4. ARITHMETIC INSTRUCTION
+An arithmetic instruction calculates a value and assigns it to a variable.
+Example:
+int a = 10, b = 20, sum;
+sum = a + b;
+Here, a + b is an expression and = assigns its result to sum.
+The left side of = must be a modifiable object, such as a variable.
+
+5. INTEGER AND FLOAT CONVERSIONS
+Integer division:
+int a = 5, b = 2;
+float result = a / b;  // result is 2.0, not 2.5
+
+Floating-point division:
+int a = 5, b = 2;
+float result = (float)a / b; // result is 2.5
+
+Or:
+float result = 5.0f / 2;
+
+If both operands are integers, the fractional part is discarded before assignment.
+Convert at least one operand to float/double to get a fractional result.
+
+6. TYPE CONVERSIONS
+Type conversion changes a value from one data type to another.
+
+A. Implicit conversion: automatic conversion by the compiler.
+Example:
+int number = 10;
+float result = number; // 10 is converted to float
+
+B. Explicit conversion (type casting): requested by the programmer.
+Syntax: (data_type) expression
+Example:
+int a = 5, b = 2;
+float result = (float)a / b; // 2.5
+
+Conversion can lose information. Converting a floating-point value to int truncates the fractional part toward zero.
+
+7. HIERARCHY / PRECEDENCE OF OPERATIONS
+Precedence determines which operators are evaluated first.
+Common order for this course:
+1. Parentheses: ()
+2. Unary: ++, --, unary +, unary -, !
+3. Multiplication/division/remainder: *, /, %
+4. Addition/subtraction: +, -
+5. Relational: <, <=, >, >=
+6. Equality: ==, !=
+7. Logical AND: &&
+8. Logical OR: ||
+9. Assignment: =, +=, -=, etc.
+
+Example:
+int result = 10 + 2 * 3;       // 16
+int result2 = (10 + 2) * 3;    // 36
+
+Use parentheses to make expressions clear. This is a beginner summary, not the full C precedence table.
+
+8. ASSOCIATIVITY OF OPERATIONS
+Associativity determines grouping when operators have the same precedence.
+
+Left-to-right example:
+int result = 20 / 5 * 2; // (20 / 5) * 2 = 8
+
+Right-to-left assignment example:
+int a, b, c;
+a = b = c = 10; // a = (b = (c = 10))
+
+Remember:
+- Precedence decides which operator group comes first.
+- Associativity decides grouping direction for operators of equal precedence.
+
+9. SHORTHAND / COMPOUND ASSIGNMENT OPERATORS
+a += b means a = a + b
+a -= b means a = a - b
+a *= b means a = a * b
+a /= b means a = a / b
+a %= b means a = a % b
+
+Example:
+int number = 10;
+number += 5; // 15
+number -= 3; // 12
+number *= 2; // 24
+
+10. UNARY OPERATORS
+A unary operator works with one operand.
+Examples:
++ unary plus
+- unary minus
+++ increment by 1
+-- decrement by 1
+! logical NOT
+sizeof gives size in bytes
+
+Increment/decrement:
+int a = 5;
+a++; // a becomes 6
+a--; // a becomes 5
+
+Prefix and postfix:
+int x = 5;
+int y = ++x; // x becomes 6 first; y = 6
+
+int p = 5;
+int q = p++; // q = 5 first; then p becomes 6
+
+Logical NOT:
+int ready = 0;
+printf("%d", !ready); // prints 1
+
+Avoid changing the same variable multiple times in one complex expression; it can cause undefined behavior.
+
+11. CONTROL INSTRUCTIONS
+Control instructions control the flow/order of execution.
+
+A. Sequence: statements execute one after another.
+int a = 10;
+int b = 20;
+int sum = a + b;
+printf("%d", sum);
+
+B. Selection / decision:
+if:
+if (age >= 18) {
+    printf("Adult");
+}
+
+if-else:
+if (marks >= 40) {
+    printf("Pass");
+} else {
+    printf("Fail");
+}
+
+else-if:
+if (marks >= 80) {
+    printf("Grade A");
+} else if (marks >= 60) {
+    printf("Grade B");
+} else {
+    printf("Needs improvement");
+}
+
+switch:
+switch (choice) {
+    case 1:
+        printf("One");
+        break;
+    case 2:
+        printf("Two");
+        break;
+    default:
+        printf("Invalid choice");
+}
+
+C. Loops / iteration:
+for:
+for (int i = 1; i <= 5; i++) {
+    printf("%d\n", i);
+}
+
+while:
+int i = 1;
+while (i <= 5) {
+    printf("%d\n", i);
+    i++;
+}
+
+do-while:
+int j = 1;
+do {
+    printf("%d\n", j);
+    j++;
+} while (j <= 5);
+
+D. Jump statements:
+- break exits the nearest loop or switch.
+- continue skips the rest of the current loop iteration.
+- return exits the current function and may return a value.
+
+The image names Control Instructions but does not list subtopics. These examples are supporting beginner C knowledge.
+
+IMPORTANT POINTS – QUICK REVISION
+=================================
+1. Instructions tell the computer what operation to perform.
+2. Three categories: type declaration, arithmetic and control.
+3. Arithmetic operators: +, -, *, /, %.
+4. Integer division 5 / 2 gives 2.
+5. Use casting or a floating-point operand for decimal division.
+6. Implicit conversion is automatic.
+7. Explicit conversion uses a cast, e.g. (float)a.
+8. Precedence determines which operator is evaluated first.
+9. Associativity determines grouping for equal-precedence operators.
+10. Parentheses make expressions clearer.
+11. +=, -=, *=, /= and %= are compound assignment operators.
+12. Unary operators work with one operand.
+13. ++ increments; -- decrements.
+14. Prefix changes the value before it is used; postfix uses the old value first.
+15. if, if-else and switch are selection statements.
+16. for, while and do-while are loops.
+17. break exits a loop or switch.
+18. continue skips to the next loop iteration.
+19. return exits a function.
+
+INTERVIEW QUESTIONS & ANSWERS
+=============================
+Q1. What is an instruction in C?
+Ans. A statement that tells the computer to perform an operation.
+
+Q2. Name the main instruction categories in this topic.
+Ans. Type declaration, arithmetic and control instructions.
+
+Q3. What is a type declaration instruction?
+Ans. It declares a variable and specifies its type, e.g. int age;
+
+Q4. What are arithmetic operators?
+Ans. Operators for calculations: +, -, *, / and %.
+
+Q5. Difference between / and %?
+Ans. / performs division; % gives the remainder for integer operands.
+
+Q6. What is integer division?
+Ans. Division of two integers gives an integer result; 5 / 2 gives 2.
+
+Q7. How do you get 2.5 from 5 divided by 2?
+Ans. Use floating-point division, e.g. (float)5 / 2.
+
+Q8. What is type conversion?
+Ans. Changing a value from one data type to another.
+
+Q9. What is implicit conversion?
+Ans. Automatic type conversion performed by the compiler.
+
+Q10. What is explicit conversion?
+Ans. Conversion requested by the programmer using a cast, e.g. (float)a.
+
+Q11. What is operator precedence?
+Ans. It determines which operators are evaluated first.
+
+Q12. What is associativity?
+Ans. It determines how operators of equal precedence are grouped.
+
+Q13. Difference between precedence and associativity?
+Ans. Precedence sets operator priority; associativity sets grouping direction for equal-priority operators.
+
+Q14. What are shorthand operators?
+Ans. Operators combining calculation and assignment, e.g. a += 5 means a = a + 5.
+
+Q15. What is a unary operator?
+Ans. An operator that works with one operand, e.g. ++, -- or !.
+
+Q16. Difference between prefix and postfix increment?
+Ans. ++a increments before use; a++ uses the old value and then increments.
+
+Q17. What are control instructions?
+Ans. Instructions that control the order or flow of program execution.
+
+Q18. Difference between if and if-else?
+Ans. if runs a block when true; if-else chooses between two blocks.
+
+Q19. Name the three common loops in C.
+Ans. for, while and do-while.
+
+Q20. Difference between while and do-while?
+Ans. while checks before the body; do-while checks after the body, so its body runs at least once.
+
+Q21. What does break do?
+Ans. It exits the nearest enclosing loop or switch.
+
+Q22. What does continue do?
+Ans. It skips the rest of the current loop iteration and continues with the next one.
+
+Q23. What does return do?
+Ans. It exits the current function and can return a value to the caller.
+
+PRACTICAL CODING PRACTICE
+=========================
+Task 1: Input two integers. Print addition, subtraction, multiplication and remainder.
+Task 2: Input two integers and display decimal division using type casting. Check that divisor is not zero.
+Task 3: Print the result of 10 + 5 * 2, then compare it with (10 + 5) * 2.
+Task 4: Set x = 10. Apply += 5, -= 3 and *= 2. Print after each operation.
+Task 5: Set x = 5. Try prefix ++x and postfix x++ in separate statements and observe the values.
+Task 6: Input an integer and use if-else with % to check even or odd.
+Task 7: Input a number and use if-else-if to check positive, negative or zero.
+Task 8: Use a for loop to print numbers from 1 to 10.
+
+SELF-TEST
+=========
+1. What is an instruction in C?
+2. Name five arithmetic operators.
+3. What is 5 / 2 when both operands are integers?
+4. What is 5 % 2?
+5. What is implicit conversion?
+6. What is explicit type casting?
+7. What is 10 + 2 * 3?
+8. Difference between precedence and associativity?
+9. What is the equivalent of x += 5?
+10. What is a unary operator?
+11. Difference between ++x and x++?
+12. What is a control instruction?
+13. Name three loops in C.
+14. Difference between while and do-while?
+15. What does break do?

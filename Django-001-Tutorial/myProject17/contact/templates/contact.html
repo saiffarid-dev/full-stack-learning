@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Login Page</title>
+    </head>
+    <body>
+        <form action="{% url 'submit_contact' %}" method="POST">
+            {% csrf_token %}
+            <label for="name">Name:</lable>
+            <input type="text" id="name" name="name"  required><br><br>
+            
+            <lable for="message">Message:</lable><br>
+            <textarea id="message" name="message" required></textarea><br><br>
+
+            <input type="submit" value="Submit">
+            </from>
+
+        </form>
+    </body>
+</html>
